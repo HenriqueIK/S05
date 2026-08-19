@@ -1,0 +1,43 @@
+<html>
+<head>
+    <title>Single-Page CV</title>
+    <style>
+        h1 {color: #004080;}
+        #status {color: #32CD32;}
+        .competencias {color: #DAA520;}
+        li.destaque {color: #B22222;}
+        div > p {color: #B22222;}
+        a[target='_blank'] {color: #C71585;}
+    </style>
+</head>
+<body>
+    <h1>Henrique Issao Kato</h1>
+    <h2 id='status'>Aluno de Engenharia de Computação</h2>
+    <a href='https://www.inatel.br' target='_blank'><p>Linkedin</p></a>
+    <h3 class='competencias'>Competências</h3>
+    <ul>
+       <li class='destaque'>HTML</li>
+       <li>CSS</li>
+       <li>JS</li>
+    </ul>
+    <div><p>WhatsApp<p></div>
+    <div onclick='enviarEmail()')'>E-mail</div>
+    <p id="msn"></p>
+
+    <script>
+      function enviarEmail() {
+        document.getElementById("msn").innerHTML = "Mensagem Enviada";
+        document.getElementById("msn").style.color = "blue";
+        let lista = document.querySelector(".lista");
+        let novoItem = document.createElement("li");
+        novoItem.textContent = "Framework";
+        novoItem.classList.add("destaque");
+        lista.appendChild(novoItem);
+      }
+
+      document.getElementById("msn").addEventListnet("click", function(){
+        document.getElementById("status").style.color = "red";
+      });
+    </script>
+</body>
+</html>
